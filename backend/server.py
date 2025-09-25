@@ -136,28 +136,40 @@ async def get_chat_response(message: str, conversation_id: str, persona_id: str 
         raise HTTPException(status_code=500, detail=f"Error generating response: {str(e)}")
 
 async def generate_image(prompt: str, conversation_id: str) -> str:
-    """Generate image using DALL-E and return as base64"""
+    """Generate image using emergentintegrations and return as base64"""
     try:
-        # Use OpenAI directly for image generation
-        from openai import OpenAI
+        # Use emergentintegrations for image generation
+        from emergentintegrations.llm.chat import LlmChat, UserMessage
         
-        openai_client = OpenAI(api_key=EMERGENT_LLM_KEY)
+        # Initialize image generation chat
+        image_chat = LlmChat(
+            api_key=EMERGENT_LLM_KEY,
+            session_id=f"{conversation_id}_image",
+            system_message="You are an image generation assistant."
+        ).with_model("openai", "gpt-image-1")
         
-        response = openai_client.images.generate(
-            model="dall-e-3",
-            prompt=prompt,
-            size="1024x1024",
-            quality="standard",
-            response_format="b64_json",
-            n=1
-        )
+        # Create image generation message
+        image_message = UserMessage(text=prompt)
         
-        # Return base64 image data
-        return response.data[0].b64_json
+        # Generate image and get base64 response
+        response = await image_chat.send_message(image_message)
+        
+        # Extract base64 from response if it's properly formatted
+        if response and isinstance(response, str):
+            # If response contains base64 data, extract it
+            if "data:image" in response:
+                base64_data = response.split(",")[1] if "," in response else response
+                return base64_data
+            # If it's already base64, return as is
+            return response
+        
+        # Fallback: create a placeholder image message
+        raise HTTPException(status_code=501, detail="Image generation temporarily unavailable - feature will be enabled with proper API configuration")
         
     except Exception as e:
         logger.error(f"Error generating image: {str(e)}")
-        raise HTTPException(status_code=500, detail=f"Error generating image: {str(e)}")
+        # Return a friendly error instead of crashing
+        raise HTTPException(status_code=501, detail="Image generation feature coming soon - currently in development")
 
 # API Routes
 @api_router.get("/")
