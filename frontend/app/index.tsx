@@ -1,30 +1,54 @@
-import { Text, View, StyleSheet, Image } from "react-native";
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import ChatScreen from './ChatScreen';
+import ConversationsScreen from './ConversationsScreen';
+import { StatusBar } from 'expo-status-bar';
 
-const EXPO_PUBLIC_BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
+const Stack = createStackNavigator();
 
-export default function Index() {
-  console.log(EXPO_PUBLIC_BACKEND_URL, "EXPO_PUBLIC_BACKEND_URL");
-
+export default function App() {
   return (
-    <View style={styles.container}>
-      <Image
-        source={require("../assets/images/app-image.png")}
-        style={styles.image}
-      />
-    </View>
+    <SafeAreaProvider>
+      <NavigationContainer>
+        <StatusBar style="light" backgroundColor="#1a1a1a" />
+        <Stack.Navigator 
+          initialRouteName="Conversations"
+          screenOptions={{
+            headerStyle: {
+              backgroundColor: '#1a1a1a',
+            },
+            headerTintColor: '#ffffff',
+            headerTitleStyle: {
+              fontWeight: 'bold',
+            },
+          }}
+        >
+          <Stack.Screen 
+            name="Conversations" 
+            component={ConversationsScreen} 
+            options={{ 
+              title: 'Ankit Chat Bot',
+              headerStyle: {
+                backgroundColor: '#1a1a1a',
+              },
+              headerTintColor: '#ffffff',
+            }} 
+          />
+          <Stack.Screen 
+            name="Chat" 
+            component={ChatScreen} 
+            options={({ route }) => ({ 
+              title: route.params?.title || 'Chat',
+              headerStyle: {
+                backgroundColor: '#1a1a1a',
+              },
+              headerTintColor: '#ffffff',
+            })} 
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#0c0c0c",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  image: {
-    width: "100%",
-    height: "100%",
-    resizeMode: "contain",
-  },
-});
