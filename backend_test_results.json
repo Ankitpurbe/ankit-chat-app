@@ -1,0 +1,65 @@
+[
+  {
+    "test": "API Health Check",
+    "success": true,
+    "message": "API is responding correctly",
+    "timestamp": "2025-09-25T17:54:49.893668",
+    "details": null
+  },
+  {
+    "test": "Get Personas",
+    "success": true,
+    "message": "Retrieved 4 personas including all defaults",
+    "timestamp": "2025-09-25T17:54:50.938863",
+    "details": null
+  },
+  {
+    "test": "Create Conversation",
+    "success": true,
+    "message": "Created conversation with ID: 7061990b-6191-41cc-8e91-e704ba8fb6a9",
+    "timestamp": "2025-09-25T17:54:52.002320",
+    "details": null
+  },
+  {
+    "test": "Get Conversations",
+    "success": true,
+    "message": "Retrieved 1 conversations",
+    "timestamp": "2025-09-25T17:54:53.040750",
+    "details": null
+  },
+  {
+    "test": "Send Chat Message",
+    "success": true,
+    "message": "Received AI response: 'Hello! Sure, artificial intelligence is a branch of computer science that focuses on creating system...'",
+    "timestamp": "2025-09-25T17:54:55.628656",
+    "details": null
+  },
+  {
+    "test": "Get Messages",
+    "success": true,
+    "message": "Retrieved 2 messages including user and AI responses",
+    "timestamp": "2025-09-25T17:54:56.691066",
+    "details": null
+  },
+  {
+    "test": "Update Conversation Persona",
+    "success": true,
+    "message": "Successfully updated conversation persona to creative",
+    "timestamp": "2025-09-25T17:54:57.734003",
+    "details": null
+  },
+  {
+    "test": "Image Generation",
+    "success": false,
+    "message": "HTTP 500",
+    "timestamp": "2025-09-25T17:54:59.013742",
+    "details": "{\"detail\":\"500: Error generating image: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-emerg******************c6f3. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}\"}"
+  },
+  {
+    "test": "Delete Conversation",
+    "success": true,
+    "message": "Successfully deleted test conversation",
+    "timestamp": "2025-09-25T17:55:00.050279",
+    "details": null
+  }
+]
